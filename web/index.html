@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悬苔问诊 - 中医智能舌诊平台</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* 添加备用显示样式，防止图片加载失败 */
+        .logo-fallback {
+            width: 40px;
+            height: 40px;
+            background-color: #2E8B57;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        /* 添加中药图片圆形样式 */
+        .herb-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #2E8B57;
+            transition: transform 0.3s ease;
+        }
+
+        .herb-item img:hover {
+            transform: scale(1.1);
+        }
+
+        .herb-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .herb-ingredients {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧导航栏 -->
+        <div class="sidebar">
+            <!-- 新的logo布局 -->
+            <div class="logo-container">
+                <!-- 使用真实logo图片，添加错误处理 -->
+                <img src="icon/tonguelogo.png" alt="悬苔问诊" class="logo" 
+                     onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48cmVjdCB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIGZpbGw9IiMyRThCNTciIHJ4PSI4Ii8+PHRleHQgeD0iMzAiIHk9IjM1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7miYs8L3RleHQ+PC9zdmc+';">
+                
+                <!-- 网站名称和描述 -->
+                <div class="logo-text">
+                    <span class="site-name">悬苔问诊</span>
+                    <span class="site-desc">中医智能舌诊平台</span>
+                </div>
+            </div>
+            
+            <div class="nav-item active" data-section="diagnostic-records">
+                <i class="fas fa-clipboard-list"></i> 诊断记录
+            </div>
+            <div class="nav-item" data-section="tongue-analysis">
+                <i class="fas fa-camera"></i> 舌象分析
+            </div>
+            <div class="nav-item" data-section="ai-diagnosis">
+                <i class="fas fa-diagnoses"></i> AI诊断结果
+            </div>
+            <div class="nav-item" data-section="herbal-recommendations">
+                <i class="fas fa-leaf"></i> 中药建议
+            </div>
+        </div>
+
+        <!-- 右侧主内容区 -->
+        <div class="main-content">
+            <!-- 轮播图区域 -->
+            <div class="carousel-container">
+                <div class="carousel-wrapper">
+                    <div class="carousel-slides">
+                        <div class="carousel-slide">
+                            <img src="https://i.imgur.com/vsGSIdU.png" alt="轮播图2" onerror="this.src='/api/placeholder/800/400'; this.alt='图片加载失败';">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://i.imgur.com/nqud2j5.png" alt="轮播图3" onerror="this.src='/api/placeholder/800/400'; this.alt='图片加载失败';">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://i.imgur.com/hRNY6XA.png" alt="轮播图4" onerror="this.src='/api/placeholder/800/400'; this.alt='图片加载失败';">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://i.imgur.com/84Am7BR.png" alt="轮播图5" onerror="this.src='/api/placeholder/800/400'; this.alt='图片加载失败';">
+                        </div>
+                    </div>
+                    <button class="carousel-button prev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-button next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 诊断记录区域 -->
+            <div class="section active" id="diagnostic-records">
+                <div class="card">
+                    <h2><i class="fas fa-history"></i> 诊断记录</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>舌象特征</th>
+                                    <th>健康状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- 诊断记录将通过JavaScript动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 舌象分析区域 -->
+            <div class="section" id="tongue-analysis">
+                <div class="card">
+                    <h2><i class="fas fa-images"></i> 舌象分析</h2>
+                    <div class="upload-area">
+                        <div class="upload-box">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>点击或拖拽上传舌苔图片</p>
+                            <input type="file" id="tongue-image" accept="image/*" hidden>
+                            <button class="btn btn-primary">选择文件</button>
+                        </div>
+                    </div>
+                    <div class="image-preview" id="server-images">
+                        <!-- Images will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI诊断结果区域 -->
+            <div class="section" id="ai-diagnosis">
+                <div class="card">
+                    <h2><i class="fas fa-robot"></i> AI诊断结果</h2>
+                    <div class="diagnosis-container">
+                        <div class="diagnosis-header">
+                            <div class="diagnosis-image">
+                                <img src="images/sample1.jpg" alt="当前舌象">
+                            </div>
+                            <div class="diagnosis-summary">
+                                <h3>诊断总结</h3>
+                                <p class="diagnosis-date">诊断时间: 2023-10-15 09:30</p>
+                                <p class="diagnosis-id">ID: T20231001</p>
+                                <div class="diagnosis-status warning">
+                                    <i class="fas fa-exclamation-triangle"></i> 需密切观察
+                                </div>
+                            </div>
+                        </div>
+                        <div class="diagnosis-details">
+                            <h3>详细分析</h3>
+                            <div class="detail-item">
+                                <div class="detail-label">舌质特征:</div>
+                                <div class="detail-value">舌质颜色偏淡红</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">舌苔特征:</div>
+                                <div class="detail-value">舌苔分布相对均匀，没有出现明显的厚腻苔</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">舌形特征:</div>
+                                <div class="detail-value">舌体胖大边且有齿痕，舌尖呈红并伴有少量红赤</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">脉象特征:</div>
+                                <div class="detail-value">脉浮数</div>
+                            </div>
+                        </div>
+                        <div class="diagnosis-conclusion">
+                            <h3>诊断结论</h3>
+                            <p>
+                                舌质淡红属基本正常范围，但结合胖大舌形，提示‌气血生化不足‌，苔薄均匀无厚腻，说明湿浊未凝聚成痰饮，属‌轻中度湿蕴，舌尖对应心肺区域，红赤或红点为‌心火亢盛‌或‌虚火上炎‌的表现
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中药建议区域 -->
+            <div class="section" id="herbal-recommendations">
+                <div class="card">
+                    <h2><i class="fas fa-leaf"></i> 中药建议</h2>
+                    <div class="herb-container">
+                        <div class="herb-header">
+                            <h3>针对性调理方案</h3>
+                            <p>基于您的舌诊结果，我们为您量身定制以下调理建议</p>
+                        </div>
+                        <div class="herb-recommendation">
+                            <div class="herb-formula">
+                                <h4>推荐方剂: 藿香正气散 (加减)</h4>
+                                <div class="herb-ingredients">
+                                    <div class="herb-item">
+                                        <img src="https://i.postimg.cc/MTTk9Yhv/huoxiang.png" alt="藿香">
+                                        <span>藿香 10g</span>
+                                    </div>
+                                    <div class="herb-item">
+                                        <img src="https://i.postimg.cc/XvxSKP1R/baizhi.png" alt="白芷">
+                                        <span>白芷 6g</span>
+                                    </div>
+                                    <div class="herb-item">
+                                        <img src="https://i.postimg.cc/dV2K332t/fabanxia.png" alt="半夏">
+                                        <span>法半夏 6g</span>
+                                    </div>
+                                    <div class="herb-item">
+                                        <img src="https://i.postimg.cc/PqdnwHyb/chenpi.png" alt="陈皮">
+                                        <span>陈皮 6g</span>
+                                    </div>
+                                    <div class="herb-item">
+                                        <img src="https://i.postimg.cc/T3M6TgW4/fuling.png" alt="茯苓">
+                                        <span>茯苓 10g</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="herb-instructions">
+                                <h4>服用说明</h4>
+                                <ul>
+                                    <li>水煎服，每日1剂，分2次服用</li>
+                                    <li>连服5-7天为一疗程</li>
+                                    <li>忌辛辣、油腻、生冷食物</li>
+                                    <li>增加运动，保证充足睡眠</li>
+                                </ul>
+                            </div>
+                            <div class="herb-disclaimer">
+                                <p>
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    免责声明: 此建议仅供参考，具体用药请咨询专业中医师。若症状严重，请及时就医。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="diet-suggestions">
+                            <h4>饮食建议</h4>
+                            <div class="diet-items">
+                                <div class="diet-item good">
+                                    <h5>宜食:</h5>
+                                    <ul>
+                                        <li>清淡易消化食物：蔬菜、水果、粗粮</li>
+                                        <li>健脾食物：山药、莲子、薏米</li>
+                                        <li>清热食物：绿豆、苦瓜、西瓜</li>
+                                    </ul>
+                                </div>
+                                <div class="diet-item bad">
+                                    <h5>忌食:</h5>
+                                    <ul>
+                                        <li>辛辣刺激食物：辣椒、花椒、大蒜</li>
+                                        <li>油腻食物：油炸、肥肉</li>
+                                        <li>生冷食物：冰激凌、冷饮</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
