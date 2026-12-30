@@ -1,0 +1,50 @@
+<!--pages/diagnosis/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">舌苔诊断</text>
+    <text class="subtitle">请保持舌部光线充足，正面拍摄</text>
+  </view>
+
+  <block wx:if="{{!showPreview}}">
+    <view class="capture-area">
+      <image class="placeholder-image" src="/images/icons/tongue-placeholder.png" mode="aspectFit"></image>
+      <text class="capture-tip">请拍摄或上传您的舌苔照片</text>
+    </view>
+
+    <view class="action-buttons">
+      <button class="action-button camera" bindtap="takePhoto">
+        <text class="btn-icon">📸</text>
+        <text class="btn-text">拍照识别</text>
+      </button>
+      <button class="action-button album" bindtap="chooseFromAlbum">
+        <text class="btn-icon">🖼️</text>
+        <text class="btn-text">上传图片</text>
+      </button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="preview-container">
+      <image class="preview-image" src="{{tempImagePath}}" mode="aspectFit"></image>
+    </view>
+
+    <view class="action-buttons">
+      <button class="action-button retake" bindtap="retakePhoto">
+        <text class="btn-icon">🔄</text>
+        <text class="btn-text">重新拍照</text>
+      </button>
+      <button class="action-button analyze" bindtap="startAnalysis">
+        <text class="btn-icon">✨</text>
+        <text class="btn-text">开始分析</text>
+      </button>
+    </view>
+  </block>
+
+  <view class="tips-section">
+    <view class="tips-title">拍摄小贴士：</view>
+    <view class="tips-item">1. 请在光线充足处拍摄</view>
+    <view class="tips-item">2. 请张嘴伸出舌头，确保舌苔清晰可见</view>
+    <view class="tips-item">3. 保持手机稳定，避免晃动造成模糊</view>
+    <view class="tips-item">4. 不要在进食后立即拍摄</view>
+  </view>
+</view> 
