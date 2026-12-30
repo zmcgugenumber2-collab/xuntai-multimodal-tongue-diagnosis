@@ -1,0 +1,36 @@
+# Build & IDE artifacts
+build/
+dist/
+.cache/
+.idea/
+.vscode/
+.gradle/
+__pycache__/
+*.py[cod]
+*.o
+*.obj
+*.hex
+*.bin
+*.elf
+*.axf
+*.d
+*.crf
+*.map
+*.lst
+*.class
+target/
+Listings/
+Objects/
+DebugConfig/
+
+# Local secrets & credentials
+*.local
+.env
+credentials.*
+secrets.*
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
