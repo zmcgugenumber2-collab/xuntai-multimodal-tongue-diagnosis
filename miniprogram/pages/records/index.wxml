@@ -1,0 +1,56 @@
+<!--pages/records/index.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="manage-btn" bindtap="showManageOptions">
+      <image class="manage-icon" src="/images/icons/manage.png" mode="aspectFit"></image>
+    </view>
+    <text class="title">诊断记录</text>
+  </view>
+
+  <view class="records-timeline">
+    <view 
+      class="record-item {{item.selected ? 'selected' : ''}}" 
+      wx:for="{{records}}" 
+      wx:key="id" 
+      bindtap="{{isManageMode ? 'toggleSelect' : 'viewRecord'}}" 
+      data-id="{{item.id}}"
+    >
+      <view class="record-date-time">
+        <text class="record-date">{{item.date}}</text>
+        <text class="record-time">{{item.time}}</text>
+      </view>
+      
+      <view class="record-content">
+        <view wx:if="{{isManageMode}}" class="checkbox {{item.selected ? 'checked' : ''}}"></view>
+        <view class="record-image-container">
+          <image class="record-image" src="{{item.imagePath}}" mode="aspectFill"></image>
+        </view>
+        
+        <view class="record-details">
+          <view class="record-diagnosis">{{item.diagnosis}}</view>
+          
+          <view class="record-tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isManageMode}}" class="manage-actions">
+    <button class="cancel-btn" bindtap="cancelManage">取消</button>
+    <button class="delete-btn" bindtap="deleteSelected" disabled="{{!hasSelected}}">删除</button>
+  </view>
+
+  <!-- 密码验证弹窗 -->
+  <view class="password-modal" wx:if="{{showPasswordModal}}">
+    <view class="modal-content">
+      <view class="modal-title">请输入管理密码</view>
+      <input type="password" class="password-input" bindinput="onPasswordInput" value="{{passwordInput}}" placeholder="请输入密码"/>
+      <view class="modal-buttons">
+        <button class="cancel-btn" bindtap="cancelPasswordInput">取消</button>
+        <button class="confirm-btn" bindtap="confirmPassword">确认</button>
+      </view>
+    </view>
+  </view>
+</view> 

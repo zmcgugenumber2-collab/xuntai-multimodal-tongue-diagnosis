@@ -1,0 +1,374 @@
+/* pages/records/index.wxss */
+.container {
+  padding: calc(88rpx + env(safe-area-inset-top)) 0 40rpx 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.header {
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  text-align: center;
+  padding-right: 80rpx; /* 改用 padding 来平衡左侧空间 */
+}
+
+.records-timeline {
+  position: relative;
+  padding: 0 20rpx 0 50rpx;
+}
+
+/* 时间轴线 */
+.records-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12rpx;
+  width: 4rpx;
+  background: linear-gradient(to bottom, #4CAF50 0%, #E0E0E0 100%);
+}
+
+.record-item {
+  position: relative;
+  margin-bottom: 50rpx;
+  padding-bottom: 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+/* 时间轴圆点 */
+.record-item::before {
+  content: '';
+  position: absolute;
+  top: 24rpx;
+  left: -30rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  z-index: 1;
+  box-shadow: 0 0 0 6rpx rgba(76, 175, 80, 0.2);
+}
+
+.record-date-time {
+  margin-bottom: 24rpx;
+}
+
+.record-date {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.record-time {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.record-content {
+  display: flex;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  padding-left: 80rpx;
+}
+
+.record-content:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.record-image-container {
+  width: 240rpx;
+  height: 240rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.record-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.record-image:active {
+  transform: scale(1.05);
+}
+
+.record-details {
+  flex: 1;
+  padding: 24rpx;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.record-diagnosis {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.record-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag {
+  font-size: 24rpx;
+  color: #4CAF50;
+  background-color: rgba(76, 175, 80, 0.1);
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(76, 175, 80, 0.2);
+}
+
+/* 空记录状态 */
+.empty-records {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.start-btn {
+  background-color: #4CAF50;
+  color: white;
+  font-size: 30rpx;
+  padding: 16rpx 60rpx;
+  border-radius: 8rpx;
+}
+
+/* 删除按钮样式 */
+.record-actions {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-right: 20rpx;
+}
+
+.delete-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 59, 48, 0.1);
+  border-radius: 30rpx;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:active {
+  transform: scale(0.9);
+  background-color: rgba(255, 59, 48, 0.2);
+}
+
+.delete-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 删除动画 */
+.record-item.deleting {
+  transform: translateX(-100%);
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  height: 0;
+}
+
+/* 管理按钮样式 */
+.manage-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border-radius: 30rpx;
+  transition: all 0.3s ease;
+  margin-left: 20rpx; /* 添加左边距，让按钮不要完全贴边 */
+}
+
+.manage-btn:active {
+  transform: scale(0.9);
+  background-color: #e0e0e0;
+}
+
+.manage-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 选择框样式 */
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  position: absolute;
+  left: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.3s ease;
+}
+
+.checkbox.checked {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+}
+
+.checkbox.checked::after {
+  content: '';
+  position: absolute;
+  width: 20rpx;
+  height: 10rpx;
+  border: 4rpx solid #fff;
+  border-top: none;
+  border-right: none;
+  transform: rotate(-45deg);
+  top: 10rpx;
+  left: 8rpx;
+}
+
+/* 选中状态样式 */
+.record-item.selected .record-content {
+  background-color: rgba(76, 175, 80, 0.05);
+  border: 2rpx solid #4CAF50;
+}
+
+/* 管理操作栏 */
+.manage-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx;
+  background-color: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  z-index: 100;
+}
+
+.manage-actions .cancel-btn,
+.manage-actions .delete-btn {
+  flex: 1;
+  margin: 0 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+}
+
+.manage-actions .cancel-btn {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.manage-actions .delete-btn {
+  background-color: #FF3B30;
+  color: #fff;
+}
+
+.manage-actions .delete-btn[disabled] {
+  background-color: #ffcccb;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 密码验证弹窗 */
+.password-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 600rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.password-input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  margin-bottom: 40rpx;
+  font-size: 32rpx;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-buttons button {
+  flex: 1;
+  margin: 0 10rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+}
+
+.modal-buttons .cancel-btn {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.modal-buttons .confirm-btn {
+  background-color: #4CAF50;
+  color: #fff;
+} 
