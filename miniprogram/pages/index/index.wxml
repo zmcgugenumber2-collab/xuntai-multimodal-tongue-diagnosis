@@ -1,0 +1,69 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 顶部Logo区域 -->
+  <view class="header">
+    <view class="logo-container">
+      <image class="logo" src="https://i.imgur.com/hRNY6XA.png" mode="aspectFit"></image>
+      <text class="app-name">悬苔问诊</text>
+    </view>
+  </view>
+
+  <!-- 轮播图区域 -->
+  <view class="swiper-container">
+    <swiper class="swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500" circular="true">
+      <swiper-item>
+        <image src="https://i.imgur.com/vsGSIdU.png" mode="aspectFill" class="swiper-image"></image>
+      </swiper-item>
+      <swiper-item>
+        <image src="https://i.imgur.com/nqud2j5.png" mode="aspectFill" class="swiper-image"></image>
+      </swiper-item>
+      <swiper-item>
+        <image src="https://i.imgur.com/hRNY6XA.png" mode="aspectFill" class="swiper-image"></image>
+      </swiper-item>
+      <swiper-item>
+        <image src="https://i.imgur.com/84Am7BR.png" mode="aspectFill" class="swiper-image"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 核心功能区 -->
+  <view class="feature-section">
+    <!-- 开始诊断按钮 -->
+    <view class="start-diagnosis-btn" hover-class="button-hover" bindtap="navigateToDiagnosis">
+      <view class="btn-content">
+        <view class="btn-icon">📸</view>
+        <view class="btn-text">开始诊断</view>
+      </view>
+    </view>
+
+    <!-- 功能卡片区域 -->
+    <view class="feature-cards">
+      <!-- 诊断结果卡片 -->
+      <view class="feature-card" hover-class="card-hover" bindtap="navigateToResult">
+        <view class="card-icon">📊</view>
+        <view class="card-content">
+          <text class="card-title">诊断结果</text>
+          <text class="card-desc">查看最新舌苔分析报告</text>
+        </view>
+      </view>
+
+      <!-- 诊断记录卡片 -->
+      <view class="feature-card" hover-class="card-hover" bindtap="navigateToRecords">
+        <view class="card-icon">📝</view>
+        <view class="card-content">
+          <text class="card-title">诊断记录</text>
+          <text class="card-desc">查看历史诊断记录和变化</text>
+        </view>
+      </view>
+
+      <!-- 中药建议卡片 -->
+      <view class="feature-card" hover-class="card-hover" bindtap="navigateToHerbs">
+        <view class="card-icon">🌿</view>
+        <view class="card-content">
+          <text class="card-title">中药建议</text>
+          <text class="card-desc">根据舌诊结果推荐中药方案</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
