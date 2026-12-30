@@ -1,0 +1,75 @@
+<!--pages/result/index.wxml-->
+<view class="container">
+  <view class="image-section">
+    <image class="tongue-image" src="{{imagePath}}" mode="aspectFit"></image>
+  </view>
+
+  <block wx:if="{{isAnalyzing}}">
+    <view class="analyzing-section">
+      <view class="analyzing-text">舌象正在分析，请稍等<text class="loading-dots">...</text></view>
+    </view>
+  </block>
+  <block wx:else>
+  <view class="diagnosis-section">
+    <view class="diagnosis-header">
+      <view class="diagnosis-title">{{analysisResult.diagnosis}}</view>
+      <view class="risk-level {{analysisResult.riskLevel === '轻度' ? 'low' : (analysisResult.riskLevel === '中度' ? 'medium' : 'high')}}">
+        {{analysisResult.riskLevel}}
+      </view>
+    </view>
+
+    <view class="diagnosis-details">
+      <view class="detail-item">
+        <text class="detail-label">舌质：</text>
+        <text class="detail-value">{{analysisResult.tongueColor}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">舌苔：</text>
+        <text class="detail-value">{{analysisResult.coatingColor}}</text>
+      </view>
+    </view>
+
+    <view class="diagnosis-desc">
+      {{analysisResult.description}}
+    </view>
+  </view>
+
+  <view class="tab-container">
+    <view class="tab-header">
+      <view class="tab-item {{activeTab === 'suggestions' ? 'active' : ''}}" bindtap="switchTab" data-tab="suggestions">日常调理</view>
+      <view class="tab-item {{activeTab === 'herbs' ? 'active' : ''}}" bindtap="switchTab" data-tab="herbs">中药方案</view>
+    </view>
+
+    <view class="tab-content">
+      <view class="suggestions-tab" wx:if="{{activeTab === 'suggestions'}}">
+        <view class="suggestion-list">
+          <view class="suggestion-item" wx:for="{{analysisResult.suggestions}}" wx:key="index">
+            <text class="suggestion-icon">✓</text>
+            <text class="suggestion-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="herbs-tab" wx:if="{{activeTab === 'herbs'}}">
+        <view class="herb-card" wx:for="{{analysisResult.herbs}}" wx:key="name">
+          <view class="herb-name">{{item.name}}</view>
+          <view class="herb-property">{{item.property}}</view>
+          <view class="herb-effect">功效：{{item.effect}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-area">
+      <block wx:if="{{!fromRecords}}">
+    <button class="save-btn" bindtap="saveResult">保存结果</button>
+      </block>
+      <block wx:else>
+        <button class="home-btn" bindtap="backToHome">
+          <text class="btn-icon">🏠</text>
+          <text class="btn-text">返回主页</text>
+        </button>
+      </block>
+  </view>
+  </block>
+</view> 
