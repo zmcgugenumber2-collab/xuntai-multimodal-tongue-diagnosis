@@ -1,0 +1,53 @@
+<!--pages/herbs/index.wxml-->
+<view class="container">
+  <view class="search-container">
+    <view class="search-box">
+      <icon type="search" size="16" color="#999"></icon>
+      <input 
+        class="search-input" 
+        placeholder="搜索中药名称或功效" 
+        bindinput="onSearch"
+        value="{{searchValue}}"
+      />
+    </view>
+  </view>
+
+  <view class="herbs-container">
+    <block wx:if="{{filteredHerbs.length > 0}}">
+      <view 
+        class="herb-card" 
+        wx:for="{{filteredHerbs}}" 
+        wx:key="id" 
+        bindtap="viewHerbDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="herb-image-container">
+          <image class="herb-image" src="{{item.image || '/images/herbs/default.jpg'}}" mode="aspectFill"></image>
+        </view>
+        
+        <view class="herb-info">
+          <view class="herb-name-container">
+            <text class="herb-name">{{item.name}}</text>
+            <text class="herb-pinyin">{{item.pinyin}}</text>
+          </view>
+          
+          <view class="herb-property">{{item.properties}}</view>
+          <view class="herb-effect">{{item.effects}}</view>
+          
+          <view class="herb-symptoms">
+            <text class="symptom-tag" wx:for="{{item.relatedSymptoms}}" wx:key="*this" wx:for-item="symptom">{{symptom}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-result">
+      <image class="empty-icon" src="/images/icons/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">未找到相关中药</text>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text class="disclaimer-text">免责声明：中药信息仅供参考，请在专业医生指导下使用</text>
+  </view>
+</view> 
